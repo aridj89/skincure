@@ -1,0 +1,14 @@
+{
+  "name": "skinecure",
+  "version": "1.0.0",
+  "description": "SkinCure E-Learning Platform - Express Backend & React Liquid Glass Frontend",
+  "scripts": {
+    "start:backend": "cd backend && node server.js",
+    "start:frontend": "cd frontend && node ./node_modules/vite/bin/vite.js --port 3000 --host",
+    "db:init": "cd backend && node scripts/setup-postgres.js"
+  },
+  "keywords": ["elearning", "skincare", "dermatology", "liquid-glass", "react", "express", "postgresql"],
+  "author": "SkinCure Team",
+  "license": "ISC"
+}
+
