@@ -15,6 +15,7 @@ import { LevelModal } from './components/admin/modals/LevelModal';
 import { ChapterModal } from './components/admin/modals/ChapterModal';
 import { LessonModal } from './components/admin/modals/LessonModal';
 import { ChapterQuizModal } from './components/admin/modals/ChapterQuizModal';
+import { LoginModal } from './components/auth/LoginModal';
 
 import { CheckCircle2, AlertCircle, Info } from 'lucide-react';
 
@@ -49,11 +50,12 @@ const AdminContent = () => {
         </div>
       </main>
 
-      {/* Modals for Levels, Chapters, Lessons (Video + PDF), Chapter QCM */}
+      {/* Modals for Levels, Chapters, Lessons (Video + PDF), Chapter QCM, Auth */}
       <LevelModal />
       <ChapterModal />
       <LessonModal />
       <ChapterQuizModal />
+      <LoginModal />
 
       {/* Liquid Glass Toast Notification */}
       {toast && (

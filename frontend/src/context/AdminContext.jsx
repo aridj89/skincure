@@ -7,8 +7,9 @@ export const AdminProvider = ({ children }) => {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [adminUser, setAdminUser] = useState({
     id: "u-admin-01",
+    username: "admin",
     full_name: "Administrateur SkinCure",
-    email: "admin@skinecure.com",
+    email: "admin",
     role: "Administrateur",
     specialty: "Direction Pédagogique",
     avatar_url: "/logo.png"
@@ -36,6 +37,24 @@ export const AdminProvider = ({ children }) => {
   const [selectedQuizTarget, setSelectedQuizTarget] = useState(null); // { levelId, chapterId, quiz }
 
   const [isStudentModalOpen, setIsStudentModalOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+
+  const handleLogin = async (username, password) => {
+    try {
+      const res = await api.login(username, password);
+      if (res && res.user) {
+        setAdminUser(res.user);
+        setIsAuthModalOpen(false);
+        showToast(`Connexion réussie ! Bienvenue ${res.user.full_name || 'Admin'}`, 'success');
+        return { success: true };
+      }
+      showToast(res?.error || 'Identifiants invalides (User: admin / MDP: admin)', 'error');
+      return { success: false, error: res?.error };
+    } catch (err) {
+      showToast('Erreur serveur lors de la connexion', 'error');
+      return { success: false, error: err.message };
+    }
+  };
 
   // Toast
   const [toast, setToast] = useState(null);
@@ -331,6 +350,9 @@ export const AdminProvider = ({ children }) => {
         setSelectedQuizTarget,
         isStudentModalOpen,
         setIsStudentModalOpen,
+        isAuthModalOpen,
+        setIsAuthModalOpen,
+        handleLogin,
         // Handlers
         handleSaveLevel,
         handleDeleteLevel,

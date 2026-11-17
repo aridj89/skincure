@@ -5,6 +5,29 @@ const API_BASE = (typeof window !== 'undefined' && (window.location.hostname ===
   : '/api';
 
 export const api = {
+  // --- AUTHENTICATION ---
+  async login(username, password) {
+    try {
+      const res = await fetch(`${API_BASE}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      return await res.json();
+    } catch (err) {
+      return { error: 'Erreur réseau connexion' };
+    }
+  },
+
+  async getMe() {
+    try {
+      const res = await fetch(`${API_BASE}/auth/me`);
+      return await res.json();
+    } catch (err) {
+      return null;
+    }
+  },
+
   // --- HEALTH & STATUS ---
   async getHealth() {
     try {

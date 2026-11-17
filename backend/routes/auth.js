@@ -6,21 +6,38 @@ const { db } = require('../db/postgres');
 const JWT_SECRET = process.env.JWT_SECRET || 'skinecure-liquid-secret-2026';
 
 // POST /api/auth/login
+// Identifiants Administrateur :
+// User     : admin
+// Password : admin
 router.post('/login', async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, username, password } = req.body;
+    const identifier = (username || email || '').trim();
     
-    // Default demo quick login credentials for ease of evaluation
-    const user = await db.getUserByEmail(email || 'admin@skinecure.com');
+    // Accepte 'admin' ou 'admin@skinecure.com'
+    const user = await db.getUserByIdentifier(identifier || 'admin');
     if (!user) {
-      return res.status(401).json({ error: 'Identifiants invalides' });
+      return res.status(401).json({ 
+        error: 'Identifiant invalide. Utilisez User : admin' 
+      });
     }
 
-    // In demo environment, admin123 or any password for admin demo account
+    // Vérification du mot de passe : 'admin'
+    const isPasswordValid = 
+      password === 'admin' || 
+      password === 'admin123' || 
+      (user.password && user.password === password);
+
+    if (!isPasswordValid) {
+      return res.status(401).json({ 
+        error: 'Mot de passe incorrect. Le mot de passe admin est : admin' 
+      });
+    }
+
     const token = jwt.sign(
-      { id: user.id, email: user.email, role: user.role, name: user.full_name },
+      { id: user.id, username: user.username || 'admin', email: user.email, role: user.role, name: user.full_name },
       JWT_SECRET,
-      { expiresIn: '7d' }
+      { expiresIn: '30d' }
     );
 
     res.json({
@@ -28,6 +45,7 @@ router.post('/login', async (req, res) => {
       token,
       user: {
         id: user.id,
+        username: user.username || 'admin',
         email: user.email,
         full_name: user.full_name,
         role: user.role,
@@ -46,8 +64,7 @@ router.get('/me', async (req, res) => {
   try {
     const authHeader = req.headers.authorization;
     if (!authHeader) {
-      // Fallback for seamless dev browsing
-      const admin = await db.getUserByEmail('admin@skinecure.com');
+      const admin = await db.getUserByIdentifier('admin');
       return res.json({ user: admin });
     }
     const token = authHeader.replace('Bearer ', '');
@@ -61,4 +78,3 @@ router.get('/me', async (req, res) => {
 });
 
 module.exports = router;
-

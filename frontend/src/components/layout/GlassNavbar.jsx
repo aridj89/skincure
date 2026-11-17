@@ -11,7 +11,8 @@ import {
   RefreshCw,
   Sliders,
   Layers,
-  Coins
+  Coins,
+  Key
 } from 'lucide-react';
 
 export const GlassNavbar = () => {
@@ -22,7 +23,8 @@ export const GlassNavbar = () => {
     setSelectedLevel,
     refreshData,
     loading,
-    setActiveTab
+    setActiveTab,
+    setIsAuthModalOpen
   } = useAdmin();
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -142,11 +144,18 @@ export const GlassNavbar = () => {
 
             {/* Profile Menu Dropdown */}
             {isProfileOpen && (
-              <div className="absolute right-0 mt-2 w-56 liquid-glass-modal rounded-2xl p-2 z-50 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
+              <div className="absolute right-0 mt-2 w-64 liquid-glass-modal rounded-2xl p-2.5 z-50 shadow-2xl animate-in fade-in zoom-in-95 duration-200">
                 <div className="px-3 py-2 border-b border-white/40 mb-1">
                   <p className="text-xs font-bold text-slate-900">{adminUser.full_name}</p>
-                  <p className="text-[11px] text-slate-600 truncate">{adminUser.email}</p>
-                  <span className="inline-block mt-1 text-[9px] font-semibold bg-cyan-100 text-cyan-800 px-2 py-0.5 rounded-full border border-cyan-200">
+                  <div className="flex items-center justify-between mt-1 text-[11px] font-mono">
+                    <span className="text-cyan-950 font-bold bg-white/70 px-1.5 py-0.5 rounded border border-white">
+                      User: <strong>admin</strong>
+                    </span>
+                    <span className="text-slate-600 bg-white/70 px-1.5 py-0.5 rounded border border-white">
+                      MDP: <strong>admin</strong>
+                    </span>
+                  </div>
+                  <span className="inline-block mt-1.5 text-[9px] font-semibold bg-cyan-100 text-cyan-800 px-2 py-0.5 rounded-full border border-cyan-200">
                     Direction Pédagogique
                   </span>
                 </div>
@@ -157,6 +166,14 @@ export const GlassNavbar = () => {
                 >
                   <Sliders className="w-3.5 h-3.5 text-slate-600" />
                   Paramètres de la Plateforme
+                </button>
+
+                <button 
+                  onClick={() => { setIsAuthModalOpen(true); setIsProfileOpen(false); }}
+                  className="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-cyan-900 hover:bg-cyan-50/70 flex items-center gap-2 border-t border-white/40 mt-1 pt-1.5"
+                >
+                  <Key className="w-3.5 h-3.5 text-cyan-700" />
+                  Connexion Admin (admin / admin)
                 </button>
               </div>
             )}

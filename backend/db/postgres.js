@@ -327,7 +327,18 @@ const db = {
   },
 
   async getUserByEmail(email) {
-    return memoryStore.users.find(u => u.email.toLowerCase() === email.toLowerCase()) || null;
+    if (!email) return null;
+    const clean = email.trim().toLowerCase();
+    return memoryStore.users.find(u => 
+      u.email.toLowerCase() === clean || 
+      (u.username && u.username.toLowerCase() === clean) ||
+      (clean === 'admin' && u.role === 'admin') ||
+      (clean === 'admin@skinecure.com' && u.role === 'admin')
+    ) || null;
+  },
+
+  async getUserByIdentifier(identifier) {
+    return this.getUserByEmail(identifier);
   },
 
   async toggleUserStatus(id) {
