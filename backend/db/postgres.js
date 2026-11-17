@@ -258,7 +258,46 @@ const db = {
       ...quizData,
       passing_score: parseInt(quizData.passing_score, 10) || chapter.passing_score_percent || 70
     };
+    chapter.passing_score_percent = chapter.quiz.passing_score;
     return chapter.quiz;
+  },
+
+  async submitChapterQuiz(levelId, chapterId, answers = {}) {
+    const level = memoryStore.levels.find(l => l.id === levelId);
+    if (!level || !level.chapters) return null;
+    const chapIndex = level.chapters.findIndex(c => c.id === chapterId);
+    if (chapIndex === -1) return null;
+    const chapter = level.chapters[chapIndex];
+    const quiz = chapter.quiz || { questions: [], passing_score: chapter.passing_score_percent || 70 };
+    
+    let correctCount = 0;
+    const totalQuestions = quiz.questions?.length || 0;
+    if (totalQuestions > 0) {
+      quiz.questions.forEach((q, idx) => {
+        const userAns = answers[q.id] !== undefined ? answers[q.id] : answers[idx];
+        if (userAns === q.correct_index) {
+          correctCount++;
+        }
+      });
+    }
+
+    const scorePercent = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 100;
+    const passingScore = quiz.passing_score || 70;
+    const passed = scorePercent >= passingScore;
+    const nextChapter = level.chapters[chapIndex + 1] || null;
+
+    return {
+      passed,
+      score: scorePercent,
+      correctCount,
+      totalQuestions,
+      passing_score: passingScore,
+      current_chapter_title: chapter.title,
+      next_chapter: nextChapter ? { id: nextChapter.id, title: nextChapter.title } : null,
+      message: passed 
+        ? (nextChapter ? `Félicitations ! Vous avez validé ${chapter.title} avec ${scorePercent}%. ${nextChapter.title} est maintenant débloqué !` : `Félicitations ! Vous avez validé le dernier chapitre de ce niveau avec succès !`)
+        : `Score obtenu : ${scorePercent}%. Le score minimum requis est de ${passingScore}%. Veuillez réviser les vidéos et supports PDF de ce chapitre pour retenter le QCM.`
+    };
   },
 
   // --- TEST QCM DE POSITIONNEMENT INITIAL ---

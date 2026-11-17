@@ -146,5 +146,16 @@ router.put('/:levelId/chapters/:chapterId/quiz', async (req, res) => {
   }
 });
 
+// POST /api/levels/:levelId/chapters/:chapterId/quiz/submit - Soumettre le QCM pour débloquer le chapitre suivant
+router.post('/:levelId/chapters/:chapterId/quiz/submit', async (req, res) => {
+  try {
+    const result = await db.submitChapterQuiz(req.params.levelId, req.params.chapterId, req.body.answers || {});
+    if (!result) return res.status(404).json({ error: 'Chapitre ou QCM introuvable' });
+    res.json(result);
+  } catch (error) {
+    res.status(500).json({ error: 'Erreur validation QCM' });
+  }
+});
+
 module.exports = router;
 

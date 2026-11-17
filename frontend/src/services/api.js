@@ -119,6 +119,15 @@ export const api = {
     return await res.json();
   },
 
+  async submitChapterQuiz(levelId, chapterId, answers) {
+    const res = await fetch(`${API_BASE}/levels/${levelId}/chapters/${chapterId}/quiz/submit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ answers })
+    });
+    return await res.json();
+  },
+
   // --- TEST QCM DE POSITIONNEMENT INITIAL ---
   async getPlacementTest() {
     try {
