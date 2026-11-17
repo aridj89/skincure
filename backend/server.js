@@ -35,7 +35,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Boot Server
-app.listen(PORT, async () => {
+app.listen(PORT, '0.0.0.0', async () => {
   console.log(`===================================================`);
   console.log(`  🌊 SKINCURE E-LEARNING BACKEND RUNNING ON :${PORT} `);
   console.log(`  💧 Design Style: Liquid Glass Aesthetic`);

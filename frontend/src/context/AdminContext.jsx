@@ -182,7 +182,8 @@ export const AdminProvider = ({ children }) => {
             })
           };
         }));
-        showToast('Cours (Vidéo + PDF) mis à jour !', 'success');
+        const typeLabel = lessonData.type === 'video' ? 'Vidéo par lien' : lessonData.type === 'pdf' ? 'Support PDF par lien' : 'Contenu (Vidéo + PDF)';
+        showToast(`${typeLabel} mis à jour avec succès !`, 'success');
       } else {
         const created = await api.addLesson(levelId, chapterId, lessonData);
         setLevels(prev => prev.map(l => {
@@ -198,7 +199,8 @@ export const AdminProvider = ({ children }) => {
             })
           };
         }));
-        showToast('Cours ajouté avec succès au chapitre !', 'success');
+        const typeLabel = lessonData.type === 'video' ? 'Vidéo par lien' : lessonData.type === 'pdf' ? 'Support PDF par lien' : 'Contenu (Vidéo + PDF)';
+        showToast(`${typeLabel} ajouté avec succès au chapitre !`, 'success');
       }
       setIsLessonModalOpen(false);
       setSelectedLessonTarget(null);

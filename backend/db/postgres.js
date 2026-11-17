@@ -173,7 +173,7 @@ const db = {
     return true;
   },
 
-  // --- COURS / LEÇONS (VIDEO + PDF) ---
+  // --- COURS / CONTENUS DE CHAPITRE (VIDÉOS PAR LIEN + PDFS PAR LIEN) ---
   async addLesson(levelId, chapterId, lessonData) {
     const level = memoryStore.levels.find(l => l.id === levelId);
     if (!level || !level.chapters) return null;
@@ -181,15 +181,22 @@ const db = {
     if (!chapter) return null;
     if (!chapter.lessons) chapter.lessons = [];
 
+    const itemType = lessonData.type || (
+      lessonData.video_url && !lessonData.pdf_url ? 'video' :
+      !lessonData.video_url && lessonData.pdf_url ? 'pdf' : 'course'
+    );
+
     const newLesson = {
       id: `les-${Date.now()}`,
-      title: lessonData.title || `Cours ${chapter.lessons.length + 1}`,
-      video_url: lessonData.video_url || "", // Vidéo du cours
-      pdf_url: lessonData.pdf_url || "",     // Support PDF du cours
-      pdf_name: lessonData.pdf_name || "Support-Clinique.pdf",
+      title: lessonData.title || (itemType === 'video' ? `Vidéo ${chapter.lessons.length + 1}` : itemType === 'pdf' ? `Support PDF ${chapter.lessons.length + 1}` : `Cours ${chapter.lessons.length + 1}`),
+      type: itemType, // 'video' | 'pdf' | 'course'
+      video_url: (lessonData.video_url || "").trim(), // Lien direct vidéo (YouTube, Vimeo, Drive...)
+      pdf_url: (lessonData.pdf_url || "").trim(),     // Lien direct PDF (Drive, Cloud, direct URL)
+      pdf_name: (lessonData.pdf_name || (lessonData.title ? `${lessonData.title}.pdf` : "Support-Clinique.pdf")).trim(),
       duration_minutes: parseInt(lessonData.duration_minutes, 10) || 20,
       content_text: lessonData.content_text || "",
-      order_index: chapter.lessons.length + 1
+      order_index: chapter.lessons.length + 1,
+      created_at: new Date().toISOString()
     };
     chapter.lessons.push(newLesson);
     return newLesson;
@@ -202,6 +209,13 @@ const db = {
     if (!chapter || !chapter.lessons) return null;
     const lesson = chapter.lessons.find(l => l.id === lessonId);
     if (!lesson) return null;
+    if (updates.video_url !== undefined) updates.video_url = updates.video_url.trim();
+    if (updates.pdf_url !== undefined) updates.pdf_url = updates.pdf_url.trim();
+    if (!updates.type && (updates.video_url !== undefined || updates.pdf_url !== undefined)) {
+      const v = updates.video_url !== undefined ? updates.video_url : lesson.video_url;
+      const p = updates.pdf_url !== undefined ? updates.pdf_url : lesson.pdf_url;
+      updates.type = v && !p ? 'video' : !v && p ? 'pdf' : 'course';
+    }
     Object.assign(lesson, updates);
     return lesson;
   },
