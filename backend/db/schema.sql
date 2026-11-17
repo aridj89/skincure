@@ -81,7 +81,7 @@ CREATE TABLE IF NOT EXISTS placement_test (
     description TEXT,
     duration_minutes INT DEFAULT 30,
     is_active BOOLEAN DEFAULT true,
-    level_thresholds JSONB DEFAULT '[]'::jsonb, -- [{ min_score, max_score, level_id, level_title }]
+    level_thresholds JSONB DEFAULT '[]'::jsonb, -- [{ min_score, max_score, level_id, level_title, competencies_description }]
     questions JSONB DEFAULT '[]'::jsonb, -- [{ id, question, options: [], correct_index, points }]
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );

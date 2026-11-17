@@ -83,7 +83,12 @@ export const PlacementTestManager = () => {
       ...prev,
       level_thresholds: [
         ...prev.level_thresholds,
-        { min_score: 0, max_score: 100, level_name: `Niveau ${prev.level_thresholds.length + 1}` }
+        { 
+          min_score: 0, 
+          max_score: 100, 
+          level_name: `Niveau ${prev.level_thresholds.length + 1}`,
+          competencies_description: ""
+        }
       ]
     }));
   };
@@ -207,52 +212,75 @@ export const PlacementTestManager = () => {
             </button>
           </div>
 
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {testData.level_thresholds.map((th, idx) => (
-              <div key={idx} className="p-3 rounded-2xl bg-white/45 border border-white/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex-1">
-                  <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Niveau Cible</label>
-                  <input
-                    type="text"
-                    value={th.level_name}
-                    onChange={(e) => handleUpdateThreshold(idx, 'level_name', e.target.value)}
-                    placeholder="Ex: Niveau 1 (Débutant)"
-                    className="liquid-input w-full px-3 py-1.5 rounded-xl text-xs font-bold text-slate-900"
-                  />
+              <div key={idx} className="p-4 rounded-2xl bg-white/55 border border-white/80 space-y-3 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex-1">
+                    <label className="block text-[11px] font-bold text-slate-700 mb-0.5">Niveau Cible</label>
+                    <input
+                      type="text"
+                      value={th.level_name}
+                      onChange={(e) => handleUpdateThreshold(idx, 'level_name', e.target.value)}
+                      placeholder="Ex: Niveau 1 (Fondations & Barrière Cutanée)"
+                      className="liquid-input w-full px-3 py-1.5 rounded-xl text-xs font-bold text-slate-900"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Score Min (%)</label>
+                      <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        value={th.min_score}
+                        onChange={(e) => handleUpdateThreshold(idx, 'min_score', parseInt(e.target.value, 10) || 0)}
+                        className="liquid-input w-20 px-2 py-1.5 rounded-xl text-xs text-center font-bold"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Score Max (%)</label>
+                      <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        value={th.max_score}
+                        onChange={(e) => handleUpdateThreshold(idx, 'max_score', parseInt(e.target.value, 10) || 100)}
+                        className="liquid-input w-20 px-2 py-1.5 rounded-xl text-xs text-center font-bold"
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveThreshold(idx)}
+                      className="text-slate-400 hover:text-rose-600 p-2 mt-4"
+                      title="Supprimer ce palier"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                  <div>
-                    <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Score Min (%)</label>
-                    <input
-                      type="number"
-                      min="0"
-                      max="100"
-                      value={th.min_score}
-                      onChange={(e) => handleUpdateThreshold(idx, 'min_score', parseInt(e.target.value, 10) || 0)}
-                      className="liquid-input w-20 px-2 py-1.5 rounded-xl text-xs text-center font-bold"
-                    />
+                {/* Description des Compétences selon ce score QCM */}
+                <div className="pt-2 border-t border-white/60">
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-[11px] font-black text-cyan-950 flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-cyan-700" />
+                      Description des Compétences (Palier Score QCM : {th.min_score}% à {th.max_score}%) *
+                    </label>
+                    <span className="text-[10px] text-slate-500 font-medium">
+                      Déterminé par l'admin
+                    </span>
                   </div>
-
-                  <div>
-                    <label className="block text-[10px] font-bold text-slate-500 mb-0.5">Score Max (%)</label>
-                    <input
-                      type="number"
-                      min="0"
-                      max="100"
-                      value={th.max_score}
-                      onChange={(e) => handleUpdateThreshold(idx, 'max_score', parseInt(e.target.value, 10) || 100)}
-                      className="liquid-input w-20 px-2 py-1.5 rounded-xl text-xs text-center font-bold"
-                    />
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => handleRemoveThreshold(idx)}
-                    className="text-slate-400 hover:text-rose-600 p-2 mt-4"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  <textarea
+                    rows={2}
+                    value={th.competencies_description || ''}
+                    onChange={(e) => handleUpdateThreshold(idx, 'competencies_description', e.target.value)}
+                    placeholder="Description précise des compétences cliniques et théoriques associées à ce score au test QCM..."
+                    className="liquid-input w-full px-3 py-2 rounded-xl text-xs font-medium text-slate-900"
+                  />
                 </div>
               </div>
             ))}

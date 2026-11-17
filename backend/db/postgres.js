@@ -21,9 +21,24 @@ let memoryStore = {
     duration_minutes: 25,
     is_active: true,
     level_thresholds: [
-      { min_score: 0, max_score: 40, level_name: "Niveau 1 (Fondations & Barrière Cutanée)" },
-      { min_score: 41, max_score: 75, level_name: "Niveau 2 (Traitements Esthétiques & Peeling)" },
-      { min_score: 76, max_score: 100, level_name: "Niveau 3 (Expertise & Formulation Active)" }
+      { 
+        min_score: 0, 
+        max_score: 40, 
+        level_name: "Niveau 1 (Fondations & Barrière Cutanée)",
+        competencies_description: "Acquisition des fondamentaux de l'épiderme, diagnostic du film hydrolipidique et protocoles d'hygiène pré-thérapeutique."
+      },
+      { 
+        min_score: 41, 
+        max_score: 75, 
+        level_name: "Niveau 2 (Traitements Esthétiques & Peeling)",
+        competencies_description: "Maîtrise des peelings superficiels à moyens, protocoles de relipidisation et cosmétologie clinique ciblée."
+      },
+      { 
+        min_score: 76, 
+        max_score: 100, 
+        level_name: "Niveau 3 (Expertise & Formulation Active)",
+        competencies_description: "Expertise en dermo-cosmétique avancée, formulation active sur-mesure et prise en charge des protocoles complexes."
+      }
     ],
     questions: [
       {

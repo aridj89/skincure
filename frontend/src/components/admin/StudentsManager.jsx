@@ -10,13 +10,15 @@ import {
   XCircle, 
   X, 
   UserCheck, 
-  Award 
+  Award,
+  Sparkles 
 } from 'lucide-react';
 
 export const StudentsManager = () => {
   const { 
     students, 
     levels,
+    placementTest,
     handleToggleStudentStatus, 
     handleCreateStudent,
     handleAssignStudentLevel,
@@ -162,10 +164,23 @@ export const StudentsManager = () => {
                   {/* Placement QCM Score */}
                   <td className="py-3.5">
                     {student.placement_score !== null && student.placement_score !== undefined ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-black bg-cyan-100 text-cyan-950 border border-cyan-200">
-                        <Award className="w-3.5 h-3.5 text-cyan-700" />
-                        {student.placement_score}%
-                      </span>
+                      <div>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-black bg-cyan-100 text-cyan-950 border border-cyan-200">
+                          <Award className="w-3.5 h-3.5 text-cyan-700" />
+                          Score : {student.placement_score}%
+                        </span>
+                        {(() => {
+                          const threshold = placementTest?.level_thresholds?.find(
+                            th => student.placement_score >= th.min_score && student.placement_score <= th.max_score
+                          );
+                          const comp = threshold?.competencies_description || assignedLevel?.description;
+                          return comp ? (
+                            <p className="text-[10px] text-slate-500 font-medium line-clamp-1 max-w-[200px] mt-1" title={comp}>
+                              💡 {comp}
+                            </p>
+                          ) : null;
+                        })()}
+                      </div>
                     ) : (
                       <span className="text-[11px] text-slate-400 italic">En attente de passage</span>
                     )}
@@ -296,12 +311,38 @@ export const StudentsManager = () => {
                     min="0"
                     max="100"
                     value={newStudentData.placement_score}
-                    onChange={(e) => setNewStudentData({ ...newStudentData, placement_score: e.target.value })}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      const num = parseInt(val, 10);
+                      let autoLevelId = newStudentData.assigned_level_id;
+                      if (!isNaN(num) && levels.length > 0) {
+                        const match = levels.find(l => num >= l.min_placement_score && num <= l.max_placement_score);
+                        if (match) autoLevelId = match.id;
+                      }
+                      setNewStudentData({ ...newStudentData, placement_score: val, assigned_level_id: autoLevelId });
+                    }}
                     placeholder="Ex: 75"
                     className="liquid-input w-full px-2.5 py-2 rounded-xl text-xs text-center font-bold"
                   />
                 </div>
               </div>
+
+              {/* Description des Compétences selon le score QCM saisi */}
+              {newStudentData.placement_score !== '' && (() => {
+                const scoreNum = parseInt(newStudentData.placement_score, 10);
+                const matchTh = placementTest?.level_thresholds?.find(th => scoreNum >= th.min_score && scoreNum <= th.max_score);
+                const matchLev = levels.find(l => scoreNum >= l.min_placement_score && scoreNum <= l.max_placement_score);
+                const desc = matchTh?.competencies_description || matchLev?.description;
+                return desc ? (
+                  <div className="p-2.5 rounded-xl bg-cyan-50/70 border border-cyan-200/80 text-[11px] text-cyan-950">
+                    <strong className="font-bold flex items-center gap-1">
+                      <Sparkles className="w-3.5 h-3.5 text-cyan-700" />
+                      Compétences associées à ce score QCM ({scoreNum}%) :
+                    </strong>
+                    <p className="mt-0.5 text-slate-700 font-medium">{desc}</p>
+                  </div>
+                ) : null;
+              })()}
 
               <div className="pt-2 flex items-center justify-end gap-2 border-t border-white/40">
                 <button

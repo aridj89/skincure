@@ -181,8 +181,20 @@ export const CurriculumManager = () => {
                       <span>•</span>
                       <span>{chapters.length} Chapitre{chapters.length > 1 ? 's' : ''}</span>
                       <span>•</span>
-                      <span>Positionnement QCM : {level.min_placement_score}% - {level.max_placement_score}%</span>
+                      <span className="inline-flex items-center gap-1 font-bold text-cyan-900 bg-cyan-100/80 px-2 py-0.5 rounded-md">
+                        🎯 Score QCM d'Entrée : {level.min_placement_score}% - {level.max_placement_score}%
+                      </span>
                     </div>
+
+                    {level.description && (
+                      <div className="mt-2 text-xs text-slate-700 bg-white/60 px-3 py-1.5 rounded-xl border border-white/70 flex items-start gap-1.5 max-w-3xl">
+                        <Sparkles className="w-3.5 h-3.5 text-cyan-700 shrink-0 mt-0.5" />
+                        <span>
+                          <strong className="text-cyan-950 font-bold">Compétences (selon Score QCM {level.min_placement_score}% - {level.max_placement_score}%) :</strong>{' '}
+                          {level.description}
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
 
