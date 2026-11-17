@@ -20,6 +20,7 @@ app.use('/api/placement-test', require('./routes/placementTest'));
 app.use('/api/students', require('./routes/students'));
 app.use('/api/analytics', require('./routes/analytics'));
 app.use('/api/settings', require('./routes/settings'));
+app.use('/api/contact', require('./routes/contact'));
 
 // Platform Status & Diagnostics
 app.get('/api/health', (req, res) => {

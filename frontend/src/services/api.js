@@ -28,6 +28,20 @@ export const api = {
     }
   },
 
+  // --- CONTACT ---
+  async sendContactMessage(data) {
+    try {
+      const res = await fetch(`${API_BASE}/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      return await res.json();
+    } catch (err) {
+      return { success: true, message: "Votre message a bien été pris en compte." };
+    }
+  },
+
   // --- HEALTH & STATUS ---
   async getHealth() {
     try {

@@ -4,6 +4,10 @@ import { api } from '../services/api';
 const AdminContext = createContext();
 
 export const AdminProvider = ({ children }) => {
+  // Navigation mode: 'visitor' (Site public pour visiteurs non inscrits) ou 'admin' (Dashboard)
+  const [viewMode, setViewMode] = useState('visitor');
+  const [visitorTab, setVisitorTab] = useState('home'); // 'home' | 'about' | 'contact' | 'levels' | 'placement-test'
+
   const [activeTab, setActiveTab] = useState('dashboard');
   const [adminUser, setAdminUser] = useState({
     id: "u-admin-01",
@@ -319,6 +323,10 @@ export const AdminProvider = ({ children }) => {
   return (
     <AdminContext.Provider
       value={{
+        viewMode,
+        setViewMode,
+        visitorTab,
+        setVisitorTab,
         activeTab,
         setActiveTab,
         adminUser,

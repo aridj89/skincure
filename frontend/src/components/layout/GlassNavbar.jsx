@@ -12,7 +12,8 @@ import {
   Sliders,
   Layers,
   Coins,
-  Key
+  Key,
+  Globe
 } from 'lucide-react';
 
 export const GlassNavbar = () => {
@@ -24,7 +25,8 @@ export const GlassNavbar = () => {
     refreshData,
     loading,
     setActiveTab,
-    setIsAuthModalOpen
+    setIsAuthModalOpen,
+    setViewMode
   } = useAdmin();
 
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -118,6 +120,16 @@ export const GlassNavbar = () => {
           >
             <PlusCircle className="w-4 h-4" />
             <span className="hidden sm:inline">Nouveau Niveau</span>
+          </button>
+
+          {/* Switch to Visitor Portal Button */}
+          <button
+            onClick={() => setViewMode('visitor')}
+            className="liquid-btn px-3 py-2 rounded-2xl text-xs font-bold text-slate-800 hover:text-cyan-900 flex items-center gap-1.5 border border-white/80"
+            title="Basculer vers le site public visiteur (Accueil, À Propos, Contact)"
+          >
+            <Globe className="w-3.5 h-3.5 text-cyan-700" />
+            <span className="hidden sm:inline">Site Visiteur</span>
           </button>
 
           {/* Admin Profile Pill */}
