@@ -129,7 +129,7 @@ export const CurriculumManager = () => {
               Système Pédagogique : Niveaux & Chapitres
             </h2>
             <p className="mt-1 text-xs text-slate-600 font-medium max-w-2xl">
-              Chaque <strong className="text-cyan-950 font-bold">Niveau</strong> est subdivisé en <strong className="text-cyan-950 font-bold">Chapitres</strong>. Chaque chapitre contient ses <strong className="text-sky-700 font-bold">Vidéos (b link)</strong>, ses <strong className="text-emerald-700 font-bold">Supports PDF (b link)</strong>, et son <strong className="text-purple-700 font-bold">QCM de passage</strong> éliminatoire requis pour débloquer le chapitre suivant.
+              Chaque <strong className="text-cyan-950 font-bold">Niveau</strong> est subdivisé en <strong className="text-cyan-950 font-bold">Chapitres</strong>. Chaque chapitre contient ses <strong className="text-sky-700 font-bold">Vidéos</strong>, ses <strong className="text-emerald-700 font-bold">Supports PDF</strong>, et son <strong className="text-purple-700 font-bold">QCM de passage</strong> éliminatoire requis pour débloquer le chapitre suivant.
             </p>
           </div>
 
@@ -272,12 +272,12 @@ export const CurriculumManager = () => {
                                 <div className="flex items-center gap-2 mt-1.5 flex-wrap">
                                   <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100/80 text-sky-800 border border-sky-200">
                                     <Video className="w-3 h-3 text-sky-600" />
-                                    {videoLessons.length} Vidéo{videoLessons.length > 1 ? 's' : ''} (b link)
+                                    {videoLessons.length} Vidéo{videoLessons.length > 1 ? 's' : ''}
                                   </span>
 
                                   <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100/80 text-emerald-800 border border-emerald-200">
                                     <FileText className="w-3 h-3 text-emerald-600" />
-                                    {pdfLessons.length} Support{pdfLessons.length > 1 ? 's' : ''} PDF (b link)
+                                    {pdfLessons.length} Support{pdfLessons.length > 1 ? 's' : ''} PDF
                                   </span>
 
                                   <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border ${
@@ -297,21 +297,21 @@ export const CurriculumManager = () => {
 
                             {/* Chapter Actions: Fast Add Buttons */}
                             <div className="flex items-center gap-1.5 flex-wrap self-end sm:self-center">
-                              {/* + Vidéo (b link) */}
+                              {/* + Vidéo */}
                               <button
                                 onClick={() => handleOpenAddContent(level.id, chapter.id, 'video')}
                                 className="liquid-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-sky-900 hover:bg-sky-50 flex items-center gap-1"
-                                title="Ajouter une vidéo par lien (YouTube, Drive, Vimeo)"
+                                title="Ajouter une vidéo (YouTube, Drive, Vimeo)"
                               >
                                 <Video className="w-3.5 h-3.5 text-sky-600" />
                                 + Vidéo (Lien)
                               </button>
 
-                              {/* + PDF (b link) */}
+                              {/* + PDF */}
                               <button
                                 onClick={() => handleOpenAddContent(level.id, chapter.id, 'pdf')}
                                 className="liquid-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-emerald-900 hover:bg-emerald-50 flex items-center gap-1"
-                                title="Ajouter un document PDF par lien (Google Drive, Cloud)"
+                                title="Ajouter un document PDF (Google Drive, Cloud)"
                               >
                                 <FileText className="w-3.5 h-3.5 text-emerald-600" />
                                 + PDF (Lien)

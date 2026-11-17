@@ -117,7 +117,7 @@ export const LessonModal = () => {
             }`}
           >
             <Video className="w-3.5 h-3.5" />
-            Vidéo (b link)
+            Vidéo
           </button>
 
           <button
@@ -130,7 +130,7 @@ export const LessonModal = () => {
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
-            PDF (b link)
+            Support PDF
           </button>
 
           <button
@@ -169,7 +169,7 @@ export const LessonModal = () => {
               <div className="flex items-center justify-between">
                 <label className="block text-xs font-black text-sky-950 flex items-center gap-1.5">
                   <Video className="w-3.5 h-3.5 text-sky-700" />
-                  Lien de la Vidéo (b link) *
+                  Lien de la Vidéo (URL) *
                 </label>
                 {formData.video_url && (
                   <a
@@ -202,7 +202,7 @@ export const LessonModal = () => {
               <div className="flex items-center justify-between">
                 <label className="block text-xs font-black text-emerald-950 flex items-center gap-1.5">
                   <FileText className="w-3.5 h-3.5 text-emerald-700" />
-                  Lien du Document PDF (b link) *
+                  Lien du Document PDF (URL) *
                 </label>
                 {formData.pdf_url && (
                   <a
